@@ -3,7 +3,6 @@ from django.conf import settings
 
 from .base import AINotConfigured, AIProvider, AIProviderError, ChatResult, EmbedResult
 
-BASE = "https://api.openai.com/v1"
 
 
 class OpenAIProvider(AIProvider):
@@ -19,7 +18,7 @@ class OpenAIProvider(AIProvider):
         if not self.is_configured():
             raise AINotConfigured(self.not_configured_message())
         try:
-            r = requests.post(BASE + path, json=payload, timeout=60,
+            r = requests.post(settings.OPENAI_BASE_URL.rstrip("/") + path, json=payload, timeout=60,
                               headers={"Authorization": f"Bearer {settings.OPENAI_API_KEY}"})
         except requests.RequestException as e:
             raise AIProviderError(f"Could not reach OpenAI: {e.__class__.__name__}")
