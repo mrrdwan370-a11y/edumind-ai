@@ -1,0 +1,17 @@
+# Pure-Python or wheel-only dependencies: installs on Windows/macOS/Linux, Python 3.10 to 3.13.
+Django>=5.0,<5.3
+djangorestframework>=3.15,<3.17
+djangorestframework-simplejwt>=5.3,<6
+django-cors-headers>=4.3
+django-filter>=24.1
+drf-spectacular>=0.27
+dj-database-url>=2.1
+python-dotenv>=1.0
+whitenoise>=6.6
+requests>=2.31
+pypdf>=4.0
+python-docx>=1.1
+celery>=5.3
+redis>=5.0
+psycopg[binary]>=3.1
+gunicorn>=22; sys_platform != "win32"

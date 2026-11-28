@@ -1,0 +1,16 @@
+PLANS = [
+    dict(code="free", name="Free", description="Get started with basic adaptive learning", price_cents=0, sort_order=0,
+         ai_messages_per_month=30, quizzes_per_month=5, documents_max=3, features=["basic_progress"]),
+    dict(code="pro", name="Pro", description="Advanced analytics and personalised learning paths", price_cents=1200, sort_order=1,
+         ai_messages_per_month=1000, quizzes_per_month=-1, documents_max=50,
+         features=["basic_progress", "advanced_analytics", "learning_path", "advanced_revision"]),
+    dict(code="university", name="University", description="Institution-wide deployment with teacher and department tools", price_cents=0, sort_order=2,
+         ai_messages_per_month=3000, quizzes_per_month=-1, documents_max=500,
+         features=["basic_progress", "advanced_analytics", "learning_path", "advanced_revision", "university_dashboard",
+                   "bulk_students", "department_analytics", "institutional_reports"]),
+    dict(code="enterprise", name="Enterprise", description="Custom deployment, integrations and dedicated support", price_cents=0, sort_order=3,
+         ai_messages_per_month=-1, quizzes_per_month=-1, documents_max=-1,
+         features=["basic_progress", "advanced_analytics", "learning_path", "advanced_revision", "university_dashboard",
+                   "bulk_students", "department_analytics", "institutional_reports", "custom_integrations",
+                   "organization_management", "configurable_models", "dedicated_support"]),
+]
