@@ -86,6 +86,15 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 FRONTEND_DIST = os.environ.get("FRONTEND_DIST", str(BASE_DIR.parent / "frontend" / "dist"))
 if os.path.isdir(FRONTEND_DIST):
     WHITENOISE_ROOT = FRONTEND_DIST  # serves /assets/* and index.html at /
+
+
+def _pwa_content_types(headers, path, url):
+    """WhiteNoise ships its own media-type table, so set the manifest type explicitly."""
+    if url.endswith(".webmanifest"):
+        headers["Content-Type"] = "application/manifest+json"
+
+
+WHITENOISE_ADD_HEADERS_FUNCTION = _pwa_content_types
 MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "media"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
