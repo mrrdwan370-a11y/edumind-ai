@@ -1,4 +1,5 @@
 """EduMind AI settings. All secrets come from environment variables."""
+import mimetypes
 import os
 from datetime import timedelta
 from pathlib import Path
@@ -8,6 +9,13 @@ from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
+
+# WhiteNoise serves the built frontend straight from FRONTEND_DIST, so the PWA files
+# must go out with their real content types (a manifest served as octet-stream is ignored).
+mimetypes.add_type("application/manifest+json", ".webmanifest")
+mimetypes.add_type("text/javascript", ".js")
+mimetypes.add_type("text/css", ".css")
+mimetypes.add_type("image/svg+xml", ".svg")
 
 
 def env_bool(name, default=False):

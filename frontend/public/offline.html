@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>EduMind AI - offline</title>
+    <meta name="theme-color" content="#0f172a" />
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: 24px;
+        background: radial-gradient(120% 120% at 50% 0%, #1e1b4b 0%, #0f172a 60%); color: #e2e8f0;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .box { max-width: 380px; text-align: center; }
+      .mark { width: 72px; height: 72px; margin: 0 auto 18px; border-radius: 20px; display: grid; place-items: center;
+        background: linear-gradient(145deg, #6366f1, #4338ca); font-size: 34px; font-weight: 800; color: #fff; }
+      h1 { font-size: 20px; margin: 0 0 8px; }
+      p { margin: 0 0 20px; color: #94a3b8; font-size: 15px; line-height: 1.5; }
+      button { width: 100%; padding: 13px 18px; border: 0; border-radius: 12px; background: #4f46e5; color: #fff;
+        font-size: 15px; font-weight: 600; }
+      button:active { background: #4338ca; }
+    </style>
+  </head>
+  <body>
+    <div class="box">
+      <div class="mark">E</div>
+      <h1>You are offline</h1>
+      <p>EduMind needs a connection for quizzes, the tutor and your dashboard. Reconnect and try again.</p>
+      <button onclick="location.replace('/')">Try again</button>
+    </div>
+  </body>
+</html>

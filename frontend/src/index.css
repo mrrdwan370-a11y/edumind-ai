@@ -3,8 +3,15 @@
 @tailwind utilities;
 
 @layer base {
-  body { @apply bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased; }
+  html { -webkit-text-size-adjust: 100%; height: 100%; }
+  body { @apply bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased; min-height: 100%; overscroll-behavior-y: none; }
   :focus-visible { @apply outline-2 outline-offset-2 outline-brand-500; }
+  /* Touch: no grey flash, no accidental double-tap zoom on controls. */
+  a, button, [role='button'] { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  /* iOS zooms a field whose font-size is under 16px. */
+  @media (max-width: 767px) {
+    input, select, textarea { font-size: 16px; }
+  }
 }
 @layer components {
   .card { @apply rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900; }
@@ -15,4 +22,16 @@
   .input { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900; }
   .label { @apply mb-1 block text-sm font-medium; }
   .badge { @apply inline-block rounded-full px-2 py-0.5 text-xs font-medium; }
+  /* Minimum 44px tap targets on touch screens (Apple/Google guidance). */
+  .tap { @apply min-h-[44px] min-w-[44px]; }
 }
+
+/* Safe areas for the installed app on notched phones. */
+.safe-b { padding-bottom: env(safe-area-inset-bottom, 0px); }
+.safe-t { padding-top: env(safe-area-inset-top, 0px); }
+@supports (padding: max(0px)) {
+  .safe-b { padding-bottom: max(env(safe-area-inset-bottom, 0px), 0px); }
+}
+/* Bottom navigation clearance for scrollable content. */
+.app-content { padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px)); }
+@media (min-width: 768px) { .app-content { padding-bottom: 1.5rem; } }

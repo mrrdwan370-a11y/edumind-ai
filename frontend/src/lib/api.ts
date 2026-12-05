@@ -26,7 +26,16 @@ async function refreshAccess(): Promise<string | null> {
   } catch { tokens.clear(); return null }
 }
 
-api.interceptors.response.use((r) => r, async (err: AxiosError) => {
+// A request that never reached the server means the device is offline: tell the UI.
+let netDown = false
+const setNet = (down: boolean) => {
+  if (netDown === down) return
+  netDown = down
+  window.dispatchEvent(new Event(down ? 'edumind:net-down' : 'edumind:net-up'))
+}
+
+api.interceptors.response.use((r) => { setNet(false); return r }, async (err: AxiosError) => {
+  if (!err.response) setNet(true)
   const cfg: any = err.config
   if (err.response?.status === 401 && cfg && !cfg._retry && !cfg.url?.includes('/auth/')) {
     cfg._retry = true
@@ -40,6 +49,7 @@ api.interceptors.response.use((r) => r, async (err: AxiosError) => {
 
 /** Turn any API error into a readable message. */
 export function errMsg(e: any): string {
+  if (e && !e.response) return 'You are offline. Reconnect and try again.'
   const d = e?.response?.data
   if (!d) return e?.message || 'Something went wrong'
   if (typeof d === 'string') return d.slice(0, 200)
